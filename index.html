@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Someone Special ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            /* Height fix for mobile browsers */
+            height: 100vh;
+            height: -webkit-fill-available;
+            background: linear-gradient(135deg, #f9a8d4, #f3e8ff);
+            touch-action: none;
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #content {
+            position: relative;
+            z-index: 10;
+            width: 90%; /* Increased width for mobile */
+            max-width: 400px; /* Standard mobile width */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step {
+            position: absolute;
+            width: 100%;
+            padding: 24px; /* Slightly reduced padding */
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            max-height: 85vh; /* Prevent vertical overflow */
+            overflow-y: auto; /* Allow scrolling inside card if text is long */
+        }
+
+        .step.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ec4899, #f43f5e);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%; /* Full width buttons for easy thumb tapping */
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ec4899, #f43f5e, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .reason-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        #progress-container {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            z-index: 100;
+        }
+
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div id="canvas-container"></div>
+        <div id="progress-container">
+            <div id="progress-bar" style="height:100%; width:0%; background: #ec4899; transition: 0.5s;"></div>
+        </div>
+
+        <div id="content">
+            <div class="step active" id="step1">
+                <div class="text-4xl mb-4 heart-beat">❤️</div>
+                <h1 class="text-2xl font-bold mb-4 text-gradient">Hey cutiee gangsterr!!</h1>
+                <p class="text-gray-700 mb-6">kuchh krne ki koshishh kri mainee...</p>
+                <button class="btn" id="start-btn">Let's Begin</button>
+            </div>
+
+            <div class="step" id="step2">
+                <div class="text-4xl mb-4">🎉</div>
+                <h2 class="text-xl font-bold mb-4 text-gradient">Happy Chocolate Day Cutiee!!</h2>
+                <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                    I hope ki tumhe ye psnd aayega, ye islie bnaya coz I stay far away and mere bass ki nhi
+                    hai saamne se denaa. But dont worry chocolate pohoch jayegii.. Hehee!
+                </p>
+                <button class="btn" id="next-btn-2">Click kro..</button>
+            </div>
+
+            <div class="step" id="step3">
+                <h2 class="text-xl font-bold mb-4 text-gradient">Why I like you...</h2>
+                <div class="space-y-2">
+                    <div class="reason-card">
+                        <h3 class="font-bold text-pink-600 text-sm">✨ Your Anger</h3>
+                        <p class="text-xs text-gray-600">Gusse me pyaari lgtii hoo isliye kbhi kbhi ungli krta hoon.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3 class="font-bold text-pink-600 text-sm">😊 Honesty</h3>
+                        <p class="text-xs text-gray-600">Jo hai wo clear boldeti ho, no jhoot.</p>
+                    </div>
+                    <div class="reason-card">
+                        <h3 class="font-bold text-pink-600 text-sm">🌟 Your Smile</h3>
+                        <p class="text-xs text-gray-600">Bas tumhari attention chahiye hoti hai, pta ni kyun.</p>
+                    </div>
+                </div>
+                <button class="btn text-sm" id="next-btn-3">Ek Last cheezz...</button>
+            </div>
+
+            <div class="step" id="step4">
+                <div class="text-4xl mb-2">📸</div>
+                <h2 class="text-lg font-bold mb-4 text-gradient">Meri Fav Pic!</h2>
+                <div class="flex justify-center mb-4">
+                    <img src="crush.webp" alt="Special Memory" class="shadow-md">
+                </div>
+                <p class="text-xs text-gray-500 italic mb-4">Future me jo bhi ho, ye pic humesha rahegi.</p>
+                <button class="btn" id="next-btn-4">One Last Thing</button>
+            </div>
+
+            <div class="step" id="step5">
+                <div class="text-4xl mb-4">🍫</div>
+                <h2 class="text-2xl font-bold mb-4 text-gradient">Happyy Chocolate Dayy!</h2>
+                <p class="text-sm text-gray-700 mb-6">Mera motive bas tumhe khush krna thaa. Chocolate aaj mil jayegi!</p>
+                <button class="btn" id="confetti-btn">Celebrate! 🎉</button>
+                <p class="mt-4 text-[10px] text-gray-400">Made with ❤️ for you</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Three.js Setup (Mobile Optimized)
+        const container = document.getElementById('canvas-container');
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Performance boost
+        container.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 35;
+
+        // Heart Geometry
+        const x = 0, y = 0;
+        const heartShape = new THREE.Shape();
+        heartShape.moveTo(x + 0.5, y + 0.5);
+        heartShape.bezierCurveTo(x + 0.5, y + 0.5, x + 1, y, x, y);
+        heartShape.bezierCurveTo(x - 1, y, x - 1, y + 1.5, x - 1, y + 1.5);
+        heartShape.bezierCurveTo(x - 1, y + 2.5, x + 0.5, y + 3.5, x + 0.5, y + 3.5);
+        heartShape.bezierCurveTo(x + 0.5, y + 3.5, x + 2, y + 2.5, x + 2, y + 1.5);
+        heartShape.bezierCurveTo(x + 2, y + 1.5, x + 2, y, x + 1, y);
+        heartShape.bezierCurveTo(x + 0.5, y, x + 0.5, y + 0.5, x + 0.5, y + 0.5);
+
+        const extrudeSettings = { depth: 0.4, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1 };
+        const heartGeometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+
+        const hearts = [];
+        const colors = [0xff6b6b, 0xff8e8e, 0xf43f5e, 0xec4899];
+
+        for (let i = 0; i < 15; i++) { // Fewer hearts for mobile performance
+            const material = new THREE.MeshPhongMaterial({ color: colors[i % colors.length], shininess: 50 });
+            const heart = new THREE.Mesh(heartGeometry, material);
+            heart.position.set((Math.random() - 0.5) * 60, (Math.random() - 0.5) * 60, (Math.random() - 0.5) * 30);
+            heart.scale.set(1.5, 1.5, 1.5);
+            heart.userData = { rotX: Math.random() * 0.02, rotY: Math.random() * 0.02 };
+            scene.add(heart);
+            hearts.push(heart);
+        }
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const light = new THREE.DirectionalLight(0xffffff, 0.5);
+        light.position.set(0, 20, 10);
+        scene.add(light);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            hearts.forEach(h => {
+                h.rotation.x += h.userData.rotX;
+                h.rotation.y += h.userData.rotY;
+                h.position.y += Math.sin(Date.now() * 0.001 + h.position.x) * 0.02;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Step Navigation Logic
+        let currentStep = 1;
+        const steps = 5;
+
+        function updateProgress() {
+            document.getElementById('progress-bar').style.width = `${((currentStep - 1) / (steps - 1)) * 100}%`;
+        }
+
+        function showStep(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${n}`).classList.add('active');
+            currentStep = n;
+            updateProgress();
+        }
+
+        document.getElementById('start-btn').onclick = () => showStep(2);
+        document.getElementById('next-btn-2').onclick = () => showStep(3);
+        document.getElementById('next-btn-3').onclick = () => showStep(4);
+        document.getElementById('next-btn-4').onclick = () => showStep(5);
+
+        document.getElementById('confetti-btn').onclick = () => {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        };
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
